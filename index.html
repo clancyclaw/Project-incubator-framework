@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORGE LEAN · 精實成長孵化器</title>
+<style>
+  :root{
+    --ink:#14132A; --ink-2:#3A3960; --muted:#6F6E89; --line:#E7E5F0; --line-2:#D9D7E8;
+    --paper:#FBFAF7; --card:#FFFFFF; --soft:#F4F2FB;
+    --indigo:#5B4FE9; --indigo-soft:#EEEDFE; --teal:#1D9E75; --teal-soft:#E1F5EE;
+    --clay:#D85A30; --clay-soft:#FAECE7; --amber:#BA7517; --amber-soft:#FAEEDA;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.62;font-size:16px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+  a{color:var(--indigo);text-decoration:none}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(251,250,247,.88);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:20px;height:54px;overflow-x:auto}
+  nav .brand{font-weight:800;letter-spacing:.5px;white-space:nowrap}.nav .brand b{color:var(--indigo)}
+  nav .brand b{color:var(--indigo)}
+  nav .links{display:flex;gap:16px;font-size:13.5px;white-space:nowrap}
+  nav .links a{color:var(--ink-2);font-weight:600}nav .links a:hover{color:var(--indigo)}
+
+  header.hero{padding:64px 0 46px;border-bottom:1px solid var(--line);background:radial-gradient(900px 320px at 82% -10%, var(--indigo-soft), transparent 60%)}
+  .eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--indigo);background:var(--indigo-soft);padding:5px 12px;border-radius:100px}
+  h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-1.2px;margin:18px 0 12px;font-weight:850}
+  h1 .a{color:var(--indigo)}
+  .lede{font-size:18px;color:var(--ink-2);max-width:720px;margin:0}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .chip{font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--card);border:1px solid var(--line-2);padding:6px 13px;border-radius:100px}
+  .chip b{color:var(--ink)}
+
+  section{padding:50px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+  .sec-num{font-size:13px;font-weight:800;color:var(--indigo);border:1.5px solid var(--indigo);border-radius:8px;padding:2px 8px;flex:none}
+  h2{font-size:clamp(23px,3.2vw,30px);letter-spacing:-.5px;margin:0;font-weight:800}
+  .sec-sub{color:var(--muted);font-size:15.5px;margin:6px 0 26px;max-width:760px}
+  h3{font-size:18px;margin:30px 0 10px;font-weight:750}
+  p{margin:0 0 14px}
+
+  .figure{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}
+  .figure svg{display:block;width:100%;height:auto}
+  .figcap{font-size:12.5px;color:var(--muted);margin-top:12px;text-align:center}
+
+  .grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px}
+  .card .t{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--indigo)}
+  .card.teal .t{color:var(--teal)}.card.clay .t{color:var(--clay)}.card.amber .t{color:var(--amber)}
+  .card h4{margin:7px 0 4px;font-size:15.5px}.card p{margin:0;font-size:14px;color:var(--ink-2)}
+
+  .tbl{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden;margin:16px 0}
+  .tbl th{text-align:left;background:var(--soft);font-weight:750;padding:11px 14px;font-size:12px;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid var(--line)}
+  .tbl td{padding:11px 14px;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top}
+  .tbl tr:last-child td{border-bottom:none}.tbl td b{color:var(--ink)}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:100px}
+  .pill.go{background:var(--teal-soft);color:var(--teal)}.pill.pivot{background:var(--amber-soft);color:var(--amber)}.pill.kill{background:var(--clay-soft);color:var(--clay)}
+
+  .callout{background:var(--indigo-soft);border:1px solid var(--line-2);border-left:4px solid var(--indigo);border-radius:9px;padding:15px 17px;margin:18px 0;font-size:14.5px;color:var(--ink-2)}
+  .callout b{color:var(--ink)}
+  .codeblock{background:#14132A;color:#E7E5F0;border-radius:11px;padding:16px 18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;overflow-x:auto;margin:14px 0;line-height:1.7}
+  .codeblock .c{color:#AFA9EC}
+  footer{padding:40px 0 60px;color:var(--muted);font-size:13.5px}footer b{color:var(--ink)}
+  @media(max-width:680px){.g2,.g3,.g4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="brand"><b>FORGE</b> LEAN</div>
+  <div class="links">
+    <a href="#change">改版</a><a href="#tiers">兩層</a><a href="#sprint">14天衝刺</a>
+    <a href="#ladder">驗證階梯</a><a href="#team">團隊</a><a href="#growth">Growth</a>
+    <a href="#gate">決策</a><a href="#start">開跑</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">Lean Startup × Growth Hacking</span>
+  <h1>FORGE <span class="a">LEAN</span><br>精實成長孵化器</h1>
+  <p class="lede">先用「最小且最快的 test」驗證需求——一支影片 demo + 一個 fake-door 頁，<b>7–14 天</b>內見真章。只有通過的贏家才啟動後面又重又貴的建構機器。</p>
+  <div class="hero-meta">
+    <span class="chip">第一個產出：<b>影片 + fake-door</b></span>
+    <span class="chip">0→市場訊號：<b>7–14 天</b></span>
+    <span class="chip">精實小隊：<b>5 agents</b></span>
+    <span class="chip">方法：<b>Build–Measure–Learn</b></span>
+  </div>
+</div></header>
+
+<!-- CHANGE -->
+<section id="change"><div class="wrap">
+  <div class="sec-head"><span class="sec-num">00</span><h2>為什麼改版</h2></div>
+  <p class="sec-sub">舊版把每個點子一路跑到 exit，太重太慢（0→MVP 要 90 天）。新版在最前面加一道 14 天衝刺：多數點子兩週內被便宜地驗證或殺死，只有少數贏家才啟動大機器。</p>
+  <table class="tbl">
+    <thead><tr><th></th><th>舊版</th><th>新版 (Lean)</th></tr></thead>
+    <tbody>
+      <tr><td><b>第一個產出</b></td><td>真實 MVP</td><td>影片 demo + landing / fake-door 頁</td></tr>
+      <tr><td><b>0 → 市場訊號</b></td><td>~90 天</td><td>7–14 天</td></tr>
+      <tr><td><b>每個點子</b></td><td>跑完整流程到 exit</td><td>先跑兩週測試，再決定</td></tr>
+      <tr><td><b>團隊規模</b></td><td>22 agents</td><td>5 agents（精實小隊）</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<!-- TIERS -->
+<section id="tiers"><div class="wrap">
+  <div class="sec-head"><span class="sec-num">01</span><h2>兩層結構</h2></div>
+  <p class="sec-sub">便宜的測試擋在前面，貴的機器只為贏家啟動。</p>
+  <div class="figure">
+    <svg viewBox="0 0 860 200" role="img" aria-labelledby="tt td" xmlns="http://www.w3.org/2000/svg">
+      <title id="tt">兩層結構流程</title><desc id="td">點子先進精實衝刺，再依結果 persevere、pivot 或 kill。</desc>
+      <defs><marker id="ta" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#5B4FE9"/></marker></defs>
+      <g font-family="-apple-system,Segoe UI,sans-serif">
+        <rect x="20" y="78" width="120" height="46" rx="10" fill="#F4F2FB" stroke="#D9D7E8"/>
+        <text x="80" y="106" font-size="13" font-weight="700" fill="#14132A" text-anchor="middle">點子</text>
+        <rect x="200" y="66" width="220" height="70" rx="12" fill="#EEEDFE" stroke="#CECBF6"/>
+        <text x="310" y="94" font-size="14" font-weight="800" fill="#5B4FE9" text-anchor="middle">Tier 1 · 14 天精實衝刺</text>
+        <text x="310" y="116" font-size="12" fill="#3A3960" text-anchor="middle">便宜又快 · 每個點子都先跑</text>
+        <rect x="640" y="20" width="200" height="46" rx="11" fill="#E1F5EE" stroke="#9FE1CB"/>
+        <text x="740" y="48" font-size="13" font-weight="800" fill="#1D9E75" text-anchor="middle">✅ Tier 2 全速建構</text>
+        <rect x="640" y="78" width="200" height="46" rx="11" fill="#FAEEDA" stroke="#FAC775"/>
+        <text x="740" y="106" font-size="13" font-weight="800" fill="#BA7517" text-anchor="middle">🔁 Pivot 換假設重跑</text>
+        <rect x="640" y="136" width="200" height="46" rx="11" fill="#FAECE7" stroke="#F5C4B3"/>
+        <text x="740" y="164" font-size="13" font-weight="800" fill="#D85A30" text-anchor="middle">⛔ Kill 下一個點子</text>
+        <g stroke="#5B4FE9" stroke-width="2" fill="none" marker-end="url(#ta)">
+          <line x1="140" y1="101" x2="196" y2="101"/>
+          <line x1="420" y1="92" x2="636" y2="43"/>
+          <line x1="420" y1="101" x2="636" y2="101"/>
+          <line x1="420" y1="110" x2="636" y2="159"/>
+        </g>
+        <text x="528" y="84" font-size="11" fill="#6F6E89">門檻</text>
+      </g>
+    </svg>
+    <div class="figcap">圖 · Tier 1 是常態，Tier 2（真實 MVP→募資→規模化→退出）只為驗證過的贏家啟動。</div>
+  </div>
+</div></section>
+
+<!-- SPRINT -->
+<section id="sprint"><div class="wrap">
+  <div class="sec-head"><span class="sec-num">02</span><h2>14 天精實衝刺</h2></div>
+  <p class="sec-sub">每個點子先跑這條 Build–Measure–Learn 迴圈；每一圈只驗證「一個最危險的假設」。</p>
+  <div class="figure">
+    <svg viewBox="0 0 860 380" role="img" aria-labelledby="lt ld" xmlns="http://www.w3.org/2000/svg">
+      <title id="lt">14 天 Build-Measure-Learn 精實衝刺迴圈</title>
+      <desc id="ld">框定、造餌、散播、量測、決策五步構成兩週迴圈，結果分流為 persevere、pivot、kill。</desc>
+      <defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#5B4FE9"/></marker></defs>
+      <g font-family="-apple-system,Segoe UI,sans-serif">
+        <rect x="20" y="40" width="150" height="66" rx="11" fill="#EEEDFE" stroke="#CECBF6"/>
+        <text x="34" y="64" font-size="12.5" font-weight="800" fill="#5B4FE9">Day 1–2</text>
+        <text x="34" y="84" font-size="12.5" fill="#3A3960">框定假設</text><text x="34" y="100" font-size="10.5" fill="#6F6E89">Learn</text>
+        <rect x="195" y="40" width="150" height="66" rx="11" fill="#EEEDFE" stroke="#CECBF6"/>
+        <text x="209" y="64" font-size="12.5" font-weight="800" fill="#5B4FE9">Day 3–6</text>
+        <text x="209" y="84" font-size="12.5" fill="#3A3960">影片 + fake-door</text><text x="209" y="100" font-size="10.5" fill="#6F6E89">Build</text>
+        <rect x="370" y="40" width="150" height="66" rx="11" fill="#EEEDFE" stroke="#CECBF6"/>
+        <text x="384" y="64" font-size="12.5" font-weight="800" fill="#5B4FE9">Day 7–9</text>
+        <text x="384" y="84" font-size="12.5" fill="#3A3960">Growth 散播</text><text x="384" y="100" font-size="10.5" fill="#6F6E89">Launch</text>
+        <rect x="545" y="40" width="150" height="66" rx="11" fill="#EEEDFE" stroke="#CECBF6"/>
+        <text x="559" y="64" font-size="12.5" font-weight="800" fill="#5B4FE9">Day 10–12</text>
+        <text x="559" y="84" font-size="12.5" fill="#3A3960">量測訊號</text><text x="559" y="100" font-size="10.5" fill="#6F6E89">Measure</text>
+        <rect x="710" y="40" width="130" height="66" rx="11" fill="#14132A"/>
+        <text x="724" y="64" font-size="12.5" font-weight="800" fill="#AFA9EC">Day 13–14</text>
+        <text x="724" y="84" font-size="12.5" fill="#FFFFFF">決策</text><text x="724" y="100" font-size="10.5" fill="#AFA9EC">Decide</text>
+        <g stroke="#5B4FE9" stroke-width="2" fill="none" marker-end="url(#a)">
+          <line x1="170" y1="73" x2="191" y2="73"/><line x1="345" y1="73" x2="366" y2="73"/>
+          <line x1="520" y1="73" x2="541" y2="73"/><line x1="695" y1="73" x2="706" y2="73"/>
+        </g>
+        <rect x="330" y="200" width="200" height="40" rx="9" fill="#E1F5EE" stroke="#9FE1CB"/>
+        <text x="430" y="225" font-size="12.5" font-weight="800" fill="#1D9E75" text-anchor="middle">✅ Persevere → Tier 2</text>
+        <rect x="330" y="252" width="200" height="40" rx="9" fill="#FAEEDA" stroke="#FAC775"/>
+        <text x="430" y="277" font-size="12.5" font-weight="800" fill="#BA7517" text-anchor="middle">🔁 Pivot → 換假設重跑</text>
+        <rect x="330" y="304" width="200" height="40" rx="9" fill="#FAECE7" stroke="#F5C4B3"/>
+        <text x="430" y="329" font-size="12.5" font-weight="800" fill="#D85A30" text-anchor="middle">⛔ Kill → 下一個點子</text>
+        <path d="M775,106 L775,160 L430,160 L430,198" stroke="#5B4FE9" stroke-width="2" fill="none" marker-end="url(#a)"/>
+        <path d="M330,272 Q90,272 90,108" stroke="#BA7517" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#a)"/>
+        <text x="150" y="190" font-size="10.5" fill="#BA7517" font-weight="700">Pivot 回到框定</text>
+      </g>
+    </svg>
+  </div>
+  <table class="tbl">
+    <thead><tr><th>天數</th><th>階段</th><th>做什麼</th><th>負責 agent</th></tr></thead>
+    <tbody>
+      <tr><td><b>1–2</b></td><td>Learn / 框定</td><td>寫下最危險假設 + 可證偽的成功門檻</td><td>Insight</td></tr>
+      <tr><td><b>3–6</b></td><td>Build / 造餌</td><td>影片 demo + landing / fake-door（不寫真產品）</td><td>Demo Smith</td></tr>
+      <tr><td><b>7–9</b></td><td>Launch / 散播</td><td>Growth hacking 多渠道發布，灌流量</td><td>Growth Hacker</td></tr>
+      <tr><td><b>10–12</b></td><td>Measure / 量測</td><td>CTR、註冊率、候補、預購 vs 門檻</td><td>Signal</td></tr>
+      <tr><td><b>13–14</b></td><td>Decide / 決策</td><td>Persevere / Pivot / Kill</td><td>Orchestrator</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<!-- LADDER -->
+<section id="ladder"><div class="wrap">
+  <div class="sec-head"><span class="sec-num">03</span><h2>驗證階梯</h2></div>
+  <p class="sec-sub">永遠先做最便宜的；訊號夠強才往上爬一階。多數點子停在第 1–2 階就被殺掉，這是好事。</p>
+  <div class="grid g4">
+    <div class="card"><div class="t">階 1 · 最便宜</div><h4>Fake door / Landing</h4><p>假裝產品存在的頁面，量測有多少人想要。</p></div>
+    <div class="card"><div class="t">階 2</div><h4>影片 Demo</h4><p>像 Dropbox 那支影片，用畫面說故事蒐集候補。</p></div>
+    <div class="card teal"><div class="t">階 3</div><h4>Concierge 人工後台</h4><p>前台看似自動，後台手動交付。</p></div>
+    <div class="card teal"><div class="t">階 4</div><h4>單功能 MVP</h4><p>只做唯一核心動作的最小程式。</p></div>
+  </div>
+</div></section>
+
+<!-- TEAM -->
+<section id="team"><div class="wrap">
+  <div class="sec-head"><span class="sec-num">04</span><h2>最小團隊 · 5 個 Agent</h2></div>
+  <table class="tbl">
+    <thead><tr><th>Agent</th><th>任務</th><th>KPI</th></tr></thead>
+    <tbody>
+      <tr><td><b>Orchestrator</b></td><td>選假設、跑迴圈、做 Persevere/Pivot/Kill</td><td>每點子成本、命中率</td></tr>
+      <tr><td><b>Insight</b></td><td>框定最危險假設、快速市場掃描、定成功門檻</td><td>假設品質</td></tr>
+      <tr><td><b>Demo Smith</b></td><td>影片 demo + landing / fake-door + 埋點</td><td>出貨速度、轉換</td></tr>
+      <tr><td><b>Growth Hacker</b></td><td>渠道、hook、referral loop、micro 付費測試</td><td>合格流量、CAC</td></tr>
+      <tr><td><b>Signal</b></td><td>埋點、收數據、對照門檻、輸出結論</td><td>數據新鮮度</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<!-- GROWTH -->
+<section id="growth"><div class="wrap">
+  <div class="sec-head"><span class="sec-num">05</span><h2>Growth Hacking 發布手冊</h2></div>
+  <div class="grid g2">
+    <div class="card"><div class="t">Hook</div><h4>訊息對準假設</h4><p>一句話講清痛點與承諾，直接打中最危險假設。</p></div>
+    <div class="card"><div class="t">渠道</div><h4>先有機後付費</h4><p>垂直社群（Reddit / FB / Discord）、PH 式發布、X / LinkedIn、短影音、電子報。</p></div>
+    <div class="card teal"><div class="t">病毒迴圈</div><h4>邀請插隊</h4><p>候補名單加入 referral 機制，讓每個註冊帶來下一個。</p></div>
+    <div class="card clay"><div class="t">便宜買數據</div><h4>Micro 付費測試</h4><p>花 $50–100 投放，用 CTR 讀訊息是否打中。</p></div>
+  </div>
+  <div class="callout"><b>北極星只有一個：</b>合格註冊 / 預購數。其餘都是虛榮指標。</div>
+</div></section>
+
+<!-- GATE -->
+<section id="gate"><div class="wrap">
+  <div class="sec-head"><span class="sec-num">06</span><h2>決策門檻</h2></div>
+  <p class="sec-sub">門檻在 Day 1 就寫死，避免事後自我安慰。數據說話，不戀棧。</p>
+  <table class="tbl">
+    <thead><tr><th>結果</th><th>條件（範例）</th><th>動作</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill go">Persevere</span></td><td>達門檻（如 ≥N 訪客中 ≥X% 留候補/預購）</td><td>畢業到 Tier 2，造真實 MVP</td></tr>
+      <tr><td><span class="pill pivot">Pivot</span></td><td>有部分訊號但未達標</td><td>換假設或客群，重跑兩週</td></tr>
+      <tr><td><span class="pill kill">Kill</span></td><td>訊號明顯不足</td><td>停損，轉到下一個點子</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><b>四條鐵則：</b>① 一次只驗證一個最危險假設；② 門檻 Day 1 寫死；③ 能更便宜驗證就別寫程式；④ 北極星只有一個。</div>
+</div></section>
+
+<!-- START -->
+<section id="start"><div class="wrap">
+  <div class="sec-head"><span class="sec-num">07</span><h2>怎麼開跑</h2></div>
+  <p class="sec-sub">挑一個點子，把它丟進第一條兩週迴圈——比把框架做完整更重要。</p>
+  <div class="codeblock">
+<span class="c"># 在本機檢視這頁</span><br>
+雙擊 index.html，或在資料夾內：<br>
+python3 -m http.server 8080  <span class="c"># 然後開 http://localhost:8080</span>
+  </div>
+  <p style="font-size:14px;color:var(--ink-2)">第一步建議：用 <b>Insight</b> 寫下你的「最危險假設」與成功門檻，再讓 <b>Demo Smith</b> 產出影片腳本與 fake-door 頁文案。</p>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b>FORGE LEAN v0.1</b> · 精實成長孵化器 — Lean Startup × Growth Hacking。可自由更名與調整。</p>
+  <p>完整 8 階段 Tier 2 管線見 <a href="../forge-os-framework.html">forge-os-framework.html</a>（畢業後才啟動）。</p>
+</div></footer>
+
+</body>
+</html>
